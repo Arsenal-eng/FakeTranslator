@@ -219,7 +219,7 @@
 | же | Ge |
 | бы | Bi |
 | ведь | Ved |
-| даже | Selst |
+| даже | Selbst |
 | только | Nur |
 | лишь | Blos |
 | именно | Genau |
@@ -250,7 +250,7 @@
 | непременно | Sicher |
 | даже не | Selstni |
 | хотя бы | Wenigstens |
-| исключительно | Ausschliess |
+| исключительно | Ausschließ |
 | приблизительно | Etwaæ |
 | именно так | Genauæ |
 | дескать | Sag |
@@ -288,7 +288,7 @@
 
 | Русский | Kirbæ |
 |---|---|
-| растение | Pflanze заменено на **Flora** |
+| растение | Flora |
 | цветок | Bluma |
 | трава | Gras |
 | лист | Blatt |
@@ -298,11 +298,11 @@
 | кора | Rinde |
 | мох | Moos |
 | папоротник | Farn |
-| бутон | Knospa |
+| бутон | Knosæ |
 | лепесток | Blatta |
 | стебель | Stengel |
 | шип | Dorn |
-| пыльца | Pollen |
+| пыльца | Zæsta |
 | плод | Frucht |
 | ягода | Beera |
 | росток | Keim |
@@ -360,7 +360,7 @@
 | капуста | Kabela |
 | огурец | Gurka |
 | помидор | Tomata |
-| яблоня | Apfela |
+| яблоня | Abela |
 | груша | Birna |
 | вишня | Kirscha |
 | слива | Zwetscha |
@@ -379,7 +379,7 @@
 | кукуруза | Maisa |
 | базилик | Basilika |
 | укроп | Dillæ |
-| петрушка | Petersila |
+| петрушка | Etersila |
 | мята | Minza |
 | шалфей | Salvia |
 | ромашковый куст | Kamibuska |
