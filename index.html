@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kirbæ Translator</title>
+<style>
+:root{color-scheme:dark;--bg:#10131b;--panel:#191f2b;--line:#30394a;--text:#edf1f8;--muted:#9ba8bb;--accent:#9b8cff;--unknown:#ffbd69}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#252344 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(920px,100%);margin:0 auto;padding:32px 18px 56px}.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}.mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#9b8cff,#5bd3c7);display:grid;place-items:center;color:#10131b;font-weight:900;font-size:23px}.sub{color:var(--muted);margin-top:2px}h1{font-size:25px;margin:0}.panel{background:#191f2beF;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0002}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}select,button,textarea{font:inherit}select,button{background:#252d3c;color:var(--text);border:1px solid #3a465b;border-radius:10px;padding:10px 13px}button{cursor:pointer}button.primary{background:var(--accent);border-color:var(--accent);color:#171326;font-weight:750}button:hover{filter:brightness(1.1)}.areas{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;color:var(--muted);font-size:13px;margin:0 0 7px}textarea{width:100%;min-height:190px;resize:vertical;background:#111722;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px;outline:none}textarea:focus{border-color:var(--accent)}.out{white-space:pre-wrap;overflow-wrap:anywhere;min-height:190px;background:#111722;border:1px solid var(--line);border-radius:12px;padding:13px}.hint{font-size:13px;color:var(--muted);margin-top:10px}.stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px}.stats b{color:var(--text)}.unknown{color:var(--unknown);text-decoration:underline dotted;text-underline-offset:3px}.dict{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dict input{flex:1;min-width:170px;background:#111722;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}.toast{color:#8ee0c3;font-size:13px;min-height:20px}@media(max-width:650px){.areas{grid-template-columns:1fr}.panel{padding:14px}main{padding-top:22px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="mark">K</div><div><h1>Kirbæ Translator</h1><div class="sub">Простейший дословный переводчик по словарю</div></div></header>
+<section class="panel">
+ <div class="controls">
+  <select id="direction" aria-label="Направление перевода"><option value="ru-k">Русский → Kirbæ</option><option value="k-ru">Kirbæ → русский</option></select>
+  <button class="primary" id="translate">Перевести</button><button id="swap">Поменять направление</button><button id="clear">Очистить</button>
+ </div>
+ <div class="areas">
+  <div><label for="source">Исходный текст</label><textarea id="source" placeholder="Напиши текст здесь…"></textarea></div>
+  <div><label for="result">Дословный перевод</label><div id="result" class="out" aria-live="polite"></div></div>
+ </div>
+ <div class="hint">Переводит известные слова по отдельности, сохраняет порядок слов и знаки препинания. Неизвестные слова оставляет как есть и подсвечивает.</div>
+ <div class="stats" style="margin-top:12px"><span>Переведено: <b id="known">0</b></span><span>Не найдено: <b id="missing">0</b></span><span>Слов в словаре: <b id="total">0</b></span></div>
+</section>
+<section class="panel">
+ <h2 style="font-size:17px;margin:0 0 12px">Добавить слово</h2>
+ <div class="dict"><input id="ruWord" placeholder="Русское слово"><input id="kWord" placeholder="Слово Kirbæ"><button class="primary" id="add">Добавить</button></div>
+ <div class="hint">Новое слово действует в текущем сеансе браузера. Чтобы добавить его в постоянный словарь сайта, внеси пару в массив WORDS в index.html.</div>
+ <div class="toast" id="toast"></div>
+</section>
+<div class="hint">Версия 0.1 · Без автоматического изменения окончаний и грамматики.</div>
+</main>
+<script>
+const WORDS = {
+"я":"Mi","ты":"Du","он":"Er","она":"Sie","оно":"Hæ","мы":"Weer","вы":"Seeeæ","они":"Kil",
+"человек":"Manjora","мужчина":"Man","женщина":"Weman","ребёнок":"Mladman","друг":"Phrondo","семья":"Familia","дом":"Gome","комната":"Rom","город":"Toun","страна":"Kantreee","мир":"Worme","вода":"Wasser","огонь":"Phajre","земля":"Deerjet","воздух":"Wojde","солнце":"Sono","луна":"Mono","день":"Dajzhe","ночь":"Nejzhe","время":"Trame","жизнь":"Zhivot","смерть":"Nekovica","еда":"Jeda","хлеб":"Panno","работа":"Rajota","деньги":"Dennoch","книга":"Buch","язык":"Lanja","слово":"Slowçe","имя":"Nazhivane",
+"быть":"Went","иметь":"Kajt","делать":"Dovat","идти":"Jeiteee","приходить":"Pojeiteee","видеть":"Zeeejeee","слышать":"Fajre","говорить":"Spoch","знать":"Nowvw","думать":"Pheeenk","хотеть":"Wannta","любить":"Lublje","есть":"Jest","пить":"Dranit","спать":"Spat","жить":"Zhivoit","умирать":"Keg","работать (глагол)":"Benejedgariveeedchgecozhepuunkeee","давать":"Hojde","брать":"Bojde",
+"большой":"Boj","маленький":"Maj","хороший":"Gut","плохой":"Nit","красивый":"Shæn","некрасивый":"Nishæn","новый":"Hovij","старый":"Govki","молодой":"Mlado","быстрый":"Pharoveee","медленный":"Slowoneee","сильный":"Slinka","слабый":"Benka","умный":"Smortæ","глупый":"Eblanæ","горячий":"Hoto","холодный":"Coto","длинный":"Londre","короткий":"Shorte","важный":"Meanzeæeee"
+};
+const source=document.getElementById('source'), result=document.getElementById('result'), direction=document.getElementById('direction');
+const lower=s=>s.toLocaleLowerCase('ru');
+let extra={};
+function maps(){const m={...WORDS,...extra};if(direction.value==='ru-k')return [m,Object.fromEntries(Object.entries(m).map(([a,b])=>[lower(b),a]))];return [Object.fromEntries(Object.entries(m).map(([a,b])=>[lower(b),a])),m]}
+function run(){const [map]=maps();const rx=/[A-Za-zА-Яа-яЁёÆæßÇç]+(?:['’][A-Za-zА-Яа-яЁёÆæßÇç]+)*/gu;let known=0,missing=0;const raw=source.value;result.innerHTML='';let last=0;for(const match of raw.matchAll(rx)){result.append(document.createTextNode(raw.slice(last,match.index)));const token=match[0],found=map[lower(token)];if(found){result.append(document.createTextNode(matchCase(token,found)));known++}else{const span=document.createElement('span');span.className='unknown';span.textContent=token;span.title='Нет в словаре';result.append(span);missing++}last=match.index+token.length}result.append(document.createTextNode(raw.slice(last)));document.getElementById('known').textContent=known;document.getElementById('missing').textContent=missing;document.getElementById('total').textContent=Object.keys({...WORDS,...extra}).length}
+function matchCase(src,dst){if(src===src.toUpperCase())return dst.toUpperCase();if(src[0]===src[0].toUpperCase())return dst.charAt(0).toUpperCase()+dst.slice(1);return dst}
+document.getElementById('translate').onclick=run;source.addEventListener('input',run);direction.onchange=run;
+document.getElementById('swap').onclick=()=>{direction.value=direction.value==='ru-k'?'k-ru':'ru-k';const old=source.value;source.value=result.textContent;result.textContent=old;run()};
+document.getElementById('clear').onclick=()=>{source.value='';result.textContent='';run()};
+document.getElementById('add').onclick=()=>{const a=document.getElementById('ruWord').value.trim(),b=document.getElementById('kWord').value.trim();if(!a||!b){document.getElementById('toast').textContent='Заполни оба поля.';return}extra[a.toLocaleLowerCase('ru')]=b;document.getElementById('ruWord').value='';document.getElementById('kWord').value='';document.getElementById('toast').textContent='Добавлено в текущий сеанс.';run()};
+run();
+</script></body></html>
